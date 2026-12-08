@@ -1,69 +1,113 @@
-import Image from "next/image";
+import Link from "next/link";
+import LanyardCard from "@/components/LanyardCard";
+import { Lightbulb, Puzzle, Users } from "lucide-react";
+import Typing from "@/components/Typing";
+import { T } from "@/components/Lang";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <>
+      <section className="hero">
+        <div className="intro">
+          <span className="pill">
+            <T
+              id="Tersedia untuk proyek terpilih"
+              en="Available for selected projects"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </span>
+          <p className="kick">
+            <T
+              id="HALO, SAYA RIFALDI BAYU AMBARA"
+              en="HELLO, I’M RIFALDI BAYU AMBARA"
+            />
+          </p>
+          <h1>
+            <T
+              id="Saya mengubah ide menjadi pengalaman digital yang "
+              en="I build digital solutions that are"
+            />
+            <b>
+              <T
+                id="sederhana, efektif, dan bermakna."
+                en="functional, intuitive, and meaningful."
+              />
+            </b>
+          </h1>
+          <p>
+            <T id="Berfokus pada produk" en="Focused on" /> <Typing />
+          </p>
+          <p>
+            <T
+              id="Seorang Web Developer yang senang merancang dan membangun aplikasi web dengan memperhatikan fungsionalitas, pengalaman pengguna, dan kualitas pengembangan."
+              en=" I'm an aspiring Web Developer passionate about transforming ideas and real-world problems into functional, user-friendly web applications through thoughtful design and technology."
+            />
+          </p>
+          <Link href="/projects" className="btn">
+            <T id="Lihat karya saya" en="Explore my work" /> →
+          </Link>
+          <Link href="/resume" className="btn line">
+            <T id="Lihat resume" en="View résumé" />
+          </Link>
+          <div className="approach">
+            <h3>
+              <T id="Pendekatan Saya" en="My Approach" />
+            </h3>
+            <div>
+              <Lightbulb />
+              <T id="Kreativitas" en="Creativity" />
+            </div>
+            <div>
+              <Puzzle />
+              <T id="Pemecahan Masalah" en="Problem Solving" />
+            </div>
+            <div>
+              <Users />
+              <T id="Pengalaman Pengguna" en="User Experience" />
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+        <LanyardCard />
+      </section>
+
+      <section className="block about-rb">
+        <div>
+          <p className="kick">
+            <T id="TENTANG SAYA" en="ABOUT ME" />
+          </p>
+          <h2>
+            <T
+              id="Membangun solusi digital yang berangkat dari "
+              en="Building digital solutions that start from "
+            />
+            <em>
+              <T id="kebutuhan nyata." en="real needs." />
+            </em>
+          </h2>
+          <p>
+            <T
+              id="Saya memiliki ketertarikan dalam pengembangan aplikasi web, mulai dari merancang antarmuka hingga membangun fungsionalitas sistem. Saya senang mengeksplorasi teknologi, memecahkan masalah, dan mengubah ide menjadi aplikasi yang fungsional, terstruktur, serta mudah digunakan."
+              en="I am interested in web application development, from designing interfaces to building system functionality. I enjoy exploring technology, solving problems, and turning ideas into applications that are functional, well structured, and easy to use."
+            />
+          </p>
+          <Link href="/about">
+            <T id="Kenali saya lebih jauh" en="Get to know me" /> →
+          </Link>
+        </div>
+        <span className="based">📍 Jakarta, Indonesia</span>
+      </section>
+
+      <section className="block center" id="contact">
+        <p className="kick">
+          <T id="DI TEMPAT LAIN" en="ELSEWHERE ON THE INTERNET" />
+        </p>
+        <h2>
+          <T id="Mari tetap terhubung." en="Let’s stay connected." />
+        </h2>
+        {/* tambahkan link LinkedIn, X, dll di sini */}
+        <a className="btn line" href="https://github.com/rifaldibayu12">
+          GitHub
+        </a>
+      </section>
+    </>
   );
 }
