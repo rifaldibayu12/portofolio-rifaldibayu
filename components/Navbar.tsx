@@ -1,4 +1,5 @@
 "use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLang, T } from "./Lang";
@@ -12,18 +13,23 @@ const menu = [
   ["/resume", "Resume", "Resume"],
 ];
 
+const languages = ["en", "id"] as const;
+
 export default function Navbar() {
   const path = usePathname();
   const { lang, setLang } = useLang();
+
   return (
     <header>
       <nav>
         <Link href="/" className="logo">
           <i>RB</i>
           <span>
-            Rifaldi Bayu Ambara<small>WEB DEVELOPER &amp; IT ENTHUSIAST</small>
+            Rifaldi Bayu Ambara
+            <small>WEB DEVELOPER &amp; IT ENTHUSIAST</small>
           </span>
         </Link>
+
         {menu.map(([href, id, en]) => (
           <Link
             key={href}
@@ -33,8 +39,9 @@ export default function Navbar() {
             <T id={id} en={en} />
           </Link>
         ))}
+
         <div className="switch">
-          {["en", "id"].map((l) => (
+          {languages.map((l) => (
             <button
               key={l}
               onClick={() => setLang(l)}
@@ -44,6 +51,7 @@ export default function Navbar() {
             </button>
           ))}
         </div>
+
         <Link href="/#contact" className="btn">
           <T id="Mari bicara" en="Let’s talk" /> ↗
         </Link>

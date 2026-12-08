@@ -39,7 +39,7 @@ export default function Home() {
           <p>
             <T
               id="Seorang Web Developer yang senang merancang dan membangun aplikasi web dengan memperhatikan fungsionalitas, pengalaman pengguna, dan kualitas pengembangan."
-              en=" I'm an aspiring Web Developer passionate about transforming ideas and real-world problems into functional, user-friendly web applications through thoughtful design and technology."
+              en="I'm an aspiring Web Developer passionate about transforming ideas and real-world problems into functional, user-friendly web applications through thoughtful design and technology."
             />
           </p>
           <Link href="/projects" className="btn">
