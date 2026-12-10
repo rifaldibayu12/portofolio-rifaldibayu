@@ -41,16 +41,18 @@ header {
     background 0.3s ease,
     border-color 0.3s ease;
 }
-nav {
+.site-nav {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1340px;
   min-height: 88px;
-  margin: auto;
+  margin-inline: auto;
   padding: 18px 24px;
+
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 18px;
+  gap: 28px;
+
   white-space: nowrap;
   font-weight: 700;
   font-size: 14px;
@@ -78,7 +80,7 @@ small {
   font-weight: 400;
   color: #667074;
 }
-nav a.active {
+.site-nav a.active {
   border-bottom: 2px solid #8db52a;
 }
 .switch {
@@ -415,12 +417,11 @@ main .hero {
 
 /* lebar konten mengikuti contoh */
 
-nav,
 main {
-  width: 100% !important;
-  max-width: 1340px !important;
-  margin-inline: auto !important;
-  padding-inline: 24px !important;
+  width: 100%;
+  max-width: 1340px;
+  margin-inline: auto;
+  padding-inline: 24px;
 }
 nav {
   gap: 28px;
@@ -1169,5 +1170,418 @@ header nav {
 
   .experience-tags span {
     font-size: 9px;
+  }
+}
+
+/* =================================
+   RESPONSIVE NAVIGATION
+================================= */
+
+/* HEADER */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  width: 100%;
+
+  background: rgba(245, 244, 235, 0.9);
+  border-bottom: 1px solid rgba(20, 38, 43, 0.08);
+
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* NAVBAR DESKTOP */
+
+.site-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  isolation: isolate;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-actions .btn {
+  margin: 0;
+}
+
+/* HAMBURGER DEFAULT */
+
+.hamburger {
+  display: none;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+}
+
+/* =================================
+   TABLET & MOBILE
+================================= */
+
+@media (max-width: 900px) {
+  .site-header {
+    z-index: 9999;
+  }
+
+  .site-nav {
+    min-height: 78px;
+    padding: 12px 24px;
+    position: relative;
+    isolation: isolate;
+  }
+
+  .logo {
+    margin-right: 0;
+  }
+
+  .logo small {
+    font-size: 10px;
+  }
+
+  /* HAMBURGER BUTTON */
+
+  .hamburger {
+    position: relative;
+    z-index: 10002;
+
+    display: flex;
+    flex: 0 0 46px;
+
+    width: 46px;
+    height: 46px;
+    padding: 10px;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    flex-shrink: 0;
+
+    background: #14262b;
+    border-radius: 5px;
+
+    pointer-events: none;
+
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  /* HAMBURGER ANIMATION */
+
+  .hamburger.is-open span:first-child {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .hamburger.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.is-open span:last-child {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* DROPDOWN MENU */
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+
+    padding: 24px 20px;
+
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid rgba(20, 38, 43, 0.12);
+    border-radius: 23px;
+
+    box-shadow: 0 15px 40px rgba(20, 38, 43, 0.09);
+
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+
+    z-index: 10001;
+  }
+
+  .nav-menu.open {
+    display: flex;
+    pointer-events: auto;
+  }
+
+  /* NAVIGATION LINKS */
+
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 13px 12px;
+
+    color: #52605b;
+    font-size: 15px;
+    font-weight: 650;
+
+    border-radius: 10px;
+  }
+
+  .nav-links a.active {
+    color: #14262b;
+    background: rgba(145, 184, 61, 0.08);
+    border-bottom: none;
+  }
+
+  /* LANGUAGE & CONTACT */
+
+  .nav-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 0 4px;
+  }
+
+  .nav-actions .switch {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+  }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 480px) {
+  .site-nav {
+    padding-inline: 18px;
+  }
+
+  .nav-menu {
+    left: 18px;
+    right: 18px;
+    padding: 22px 18px;
+  }
+
+  .logo {
+    gap: 10px;
+  }
+
+  .logo i {
+    width: 42px;
+    height: 42px;
+  }
+
+  .logo span {
+    font-size: 14px;
+  }
+
+  .logo small {
+    font-size: 9px;
+  }
+}
+
+/* FIX HAMBURGER - MOBILE SAFARI */
+
+@media (max-width: 900px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 99999;
+  }
+
+  .site-nav {
+    position: relative;
+    z-index: 99999;
+  }
+
+  .hamburger {
+    position: relative;
+    z-index: 100002;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 44px;
+    min-height: 44px;
+
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .hamburger span {
+    pointer-events: none;
+  }
+
+  .nav-menu {
+    z-index: 100001;
+  }
+
+  .nav-menu.open {
+    display: flex;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-nav {
+    position: relative;
+  }
+
+  .hamburger {
+    display: flex !important;
+    position: relative !important;
+    z-index: 999999 !important;
+
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    pointer-events: auto !important;
+    touch-action: manipulation;
+  }
+
+  .hamburger span {
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-nav {
+    position: relative;
+  }
+
+  .hamburger {
+    display: flex !important;
+    position: relative !important;
+    z-index: 999999 !important;
+    pointer-events: auto !important;
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+
+  .hamburger span {
+    pointer-events: none;
+  }
+}
+
+/* Smooth mobile hamburger dropdown */
+@media (max-width: 900px) {
+  .site-nav {
+    position: relative;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 0 24px;
+    max-height: 0;
+    overflow: hidden;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-15px);
+
+    background: rgba(250, 249, 245, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(20, 38, 43, 0.08);
+    border-radius: 18px;
+
+    box-shadow: 0 15px 35px rgba(20, 38, 43, 0.08);
+
+    transition:
+      max-height 0.45s ease,
+      padding 0.4s ease,
+      opacity 0.3s ease,
+      transform 0.4s ease,
+      visibility 0.4s;
+  }
+
+  .nav-menu.open {
+    max-height: 600px;
+    padding: 24px;
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+  }
+
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .nav-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
   }
 }
