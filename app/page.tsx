@@ -1,5 +1,6 @@
 import Link from "next/link";
 import LanyardCard from "@/components/LanyardCard";
+import Socials from "@/components/Socials";
 import { Lightbulb, Puzzle, Users } from "lucide-react";
 import Typing from "@/components/Typing";
 import { T } from "@/components/Lang";
@@ -103,10 +104,7 @@ export default function Home() {
         <h2>
           <T id="Mari tetap terhubung." en="Let’s stay connected." />
         </h2>
-        {/* tambahkan link LinkedIn, X, dll di sini */}
-        <a className="btn line" href="https://github.com/rifaldibayu12">
-          GitHub
-        </a>
+        <Socials />
       </section>
     </>
   );

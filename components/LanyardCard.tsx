@@ -141,10 +141,17 @@ export default function LanyardCard() {
       [rope, stitch, inner].forEach((p) => p.setAttribute("d", d));
       textLine.setAttribute("d", curve([...pts].reverse(), c));
       // pengait hanya miring; yang berputar hanya badan kartu
+      if (!body.current || !backSide.current || !el) {
+        return;
+      }
+
       el.style.transform = `translate(${clip.x}px, ${clip.y - REST}px) rotate(${angle}rad)`;
-      body.current!.style.transform = `perspective(900px) rotateY(${flip}deg)`;
-      backSide.current!.style.display =
+
+      body.current.style.transform = `perspective(900px) rotateY(${flip}deg)`;
+
+      backSide.current.style.display =
         Math.cos((flip * Math.PI) / 180) < 0 ? "grid" : "none";
+
       frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
@@ -187,7 +194,12 @@ export default function LanyardCard() {
             padding: "28px 18px 0",
           }}
         >
-          <div className="photo">ZS</div>
+          <img
+            className="photo"
+            src="/Profile.png"
+            alt="Foto profil"
+            draggable={false}
+          />
           <h3>Rifaldi Bayu Ambara</h3>
           <p>Web Developer &amp; IT Enthusias</p>
           <div className="bar">Jakarta, Indonesia</div>
@@ -206,9 +218,7 @@ export default function LanyardCard() {
               fontWeight: 900,
               transform: "scaleX(-1)",
             }}
-          >
-            ZS
-          </div>
+          ></div>
         </div>
       </div>
     </div>
