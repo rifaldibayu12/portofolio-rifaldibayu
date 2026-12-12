@@ -1,7 +1,7 @@
 import Link from "next/link";
 import LanyardCard from "@/components/LanyardCard";
 import Socials from "@/components/Socials";
-import { Lightbulb, Puzzle, Users } from "lucide-react";
+import { Lightbulb, Puzzle, Users, ArrowRight, Download } from "lucide-react";
 import Typing from "@/components/Typing";
 import { T } from "@/components/Lang";
 
@@ -11,6 +11,7 @@ export default function Home() {
       <section className="hero">
         <div className="intro">
           <span className="pill">
+            <span className="status-dot"></span>
             <T
               id="Tersedia untuk proyek terpilih"
               en="Available for selected projects"
@@ -44,10 +45,13 @@ export default function Home() {
             />
           </p>
           <Link href="/projects" className="btn">
-            <T id="Lihat karya saya" en="Explore my work" /> →
+            <T id="Lihat karya saya" en="Explore my work" />
+            <ArrowRight size={18} strokeWidth={1.8} />
           </Link>
+
           <Link href="/resume" className="btn line">
-            <T id="Lihat resume" en="View résumé" />
+            <Download size={16} strokeWidth={1.8} />
+            <T id="Lihat résumé" en="View résumé" />
           </Link>
           <div className="approach">
             <h3>
