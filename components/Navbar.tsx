@@ -10,7 +10,7 @@ const menu = [
   ["/about", "Tentang", "About"],
   ["/projects", "Proyek", "Projects"],
   ["/certificates", "Sertifikat", "Certificates"],
-  ["https://github.com/rifaldibayu12", "GitHub", "GitHub"],
+  ["/github", "GitHub", "GitHub"],
   ["/resume", "Resume", "Resume"],
 ];
 
