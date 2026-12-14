@@ -5,7 +5,7 @@ export const resume = {
   links: [
     { label: "Email", href: "mailto:rifaldi.bayu12@gmail.com" },
     { label: "GitHub", href: "https://github.com/rifaldibayu12" },
-    { label: "Portfolio", href: "https://rifaldibayu.com" },
+    { label: "Portfolio", href: "https://portofolio-rifaldibayu.vercel.app/" },
     { label: "Instagram", href: "https://www.instagram.com/rifaldibayu_/" },
   ],
   summary:
