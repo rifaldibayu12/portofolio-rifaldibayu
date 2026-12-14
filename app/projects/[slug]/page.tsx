@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
 import { ArrowLeft } from "lucide-react";
 import { T } from "@/components/Lang";
+import Image from "next/image";
 
 type TranslatedText = {
   id: string;
@@ -19,116 +20,124 @@ type ProjectDetail = {
 const projectDetails: Record<string, ProjectDetail> = {
   zarent: {
     overview: {
-      id: "ZARENT adalah sistem reservasi dan manajemen penyewaan mobil berbasis web yang dirancang untuk mempermudah pengguna dalam mencari kendaraan, melakukan pemesanan, dan mengelola transaksi penyewaan melalui satu platform terintegrasi.",
-      en: "ZARENT is a web-based car rental reservation and management system designed to simplify the process of finding vehicles, making reservations, and managing rental transactions through one integrated platform.",
+      id: "ZARENT adalah sistem reservasi dan manajemen penyewaan mobil berbasis web yang dirancang untuk mempermudah proses penyewaan kendaraan melalui satu platform terintegrasi. Website ini memungkinkan pengguna untuk menjelajahi berbagai pilihan mobil, melihat informasi dan detail kendaraan, serta melakukan reservasi sesuai kebutuhan penyewaan. Selain menyediakan pengalaman pemesanan bagi pengguna, ZARENT juga dilengkapi dengan sistem administrasi yang membantu pengelola dalam mengatur data kendaraan, memantau pemesanan, dan mengelola transaksi penyewaan. Pengembangan platform ini berfokus pada penyediaan proses reservasi yang lebih terstruktur, informatif, dan mudah diakses.",
+      en: "ZARENT is a web-based car rental reservation and management system designed to simplify the vehicle rental process through an integrated platform. The website allows users to explore available cars, review vehicle information and details, and make reservations according to their rental needs. In addition to providing a booking experience for customers, ZARENT includes an administrative system that helps operators manage vehicle data, monitor reservations, and handle rental transactions. The platform focuses on creating a more structured, informative, and accessible reservation process.",
     },
 
     challenge: {
-      id: "Proses penyewaan mobil konvensional sering melibatkan komunikasi manual dan informasi yang tersebar. ZARENT bertujuan menghadirkan pengalaman reservasi yang lebih terorganisir dan mudah diakses bagi pelanggan maupun administrator.",
-      en: "Traditional car rental processes can involve manual communication and fragmented information. ZARENT aims to provide a more organized and accessible reservation experience for customers and administrators.",
+      id: "Proses penyewaan mobil secara konvensional sering kali melibatkan komunikasi manual antara pelanggan dan penyedia layanan. Informasi mengenai kendaraan, ketersediaan mobil, durasi penyewaan, dan biaya juga perlu disampaikan secara jelas agar tidak menimbulkan kesalahpahaman. Dari sisi pengelola, pencatatan data kendaraan dan transaksi membutuhkan sistem yang terorganisir agar operasional dapat berjalan dengan baik. Tantangan dalam pengembangan ZARENT adalah menggabungkan kebutuhan pengguna dan administrator ke dalam satu aplikasi yang memiliki alur penggunaan jelas, pengelolaan data terstruktur, serta proses reservasi yang lebih praktis.",
+      en: "Traditional car rental processes often involve manual communication between customers and service providers. Information about vehicles, availability, rental duration, and pricing also needs to be communicated clearly to avoid misunderstandings. From the operator's perspective, vehicle records and transactions require an organized system to support daily operations. The main challenge in developing ZARENT was bringing customer and administrator requirements together in one application with clear user flows, structured data management, and a more convenient reservation process.",
     },
 
     features: [
       {
-        id: "Registrasi dan autentikasi pengguna",
-        en: "User registration and authentication",
+        id: "Registrasi dan autentikasi pengguna untuk memberikan akses ke sistem berdasarkan akun masing-masing.",
+        en: "User registration and authentication to provide access to the system through individual accounts.",
       },
       {
-        id: "Daftar mobil dan informasi detail kendaraan",
-        en: "Car listing and detailed vehicle information",
+        id: "Daftar mobil yang menampilkan pilihan kendaraan beserta informasi dan detail yang dibutuhkan pengguna.",
+        en: "Car listings that display available vehicle options along with relevant information and details.",
       },
       {
-        id: "Sistem reservasi penyewaan mobil",
-        en: "Car rental reservation system",
+        id: "Sistem reservasi yang memungkinkan pengguna melakukan pemesanan kendaraan melalui website.",
+        en: "A reservation system that allows users to book vehicles directly through the website.",
       },
       {
-        id: "Perhitungan durasi dan harga penyewaan",
-        en: "Rental duration and price calculation",
+        id: "Perhitungan durasi dan harga penyewaan berdasarkan informasi pemesanan kendaraan.",
+        en: "Rental duration and price calculations based on vehicle booking information.",
       },
       {
-        id: "Alur pembayaran dan riwayat transaksi",
-        en: "Payment workflow and transaction records",
+        id: "Alur pembayaran dan pencatatan transaksi untuk mendukung proses penyewaan.",
+        en: "Payment workflows and transaction records to support the rental process.",
       },
       {
-        id: "Dashboard admin untuk mengelola operasional penyewaan",
-        en: "Admin dashboard for managing rental operations",
+        id: "Dashboard administrator untuk membantu pengelolaan kendaraan, pemesanan, dan operasional sistem.",
+        en: "An administrative dashboard to support vehicle management, reservations, and system operations.",
       },
     ],
 
     contribution: [
       {
-        id: "Merancang dan mengembangkan aplikasi web.",
-        en: "Designed and developed the web application.",
+        id: "Merancang dan mengembangkan aplikasi web ZARENT mulai dari sisi antarmuka hingga fungsionalitas sistem.",
+        en: "Designed and developed the ZARENT web application, covering both the user interface and system functionality.",
       },
       {
-        id: "Mengimplementasikan struktur database dan logika aplikasi.",
-        en: "Implemented database structures and application logic.",
+        id: "Menyusun struktur database dan mengimplementasikan relasi data untuk mendukung kebutuhan aplikasi.",
+        en: "Designed the database structure and implemented data relationships to support application requirements.",
       },
       {
-        id: "Mengembangkan fitur reservasi dan manajemen penyewaan.",
-        en: "Developed the reservation and rental management features.",
+        id: "Mengembangkan fitur utama seperti autentikasi, daftar kendaraan, detail mobil, dan proses reservasi.",
+        en: "Developed core features such as authentication, vehicle listings, car details, and the reservation process.",
       },
       {
-        id: "Membangun dashboard administrator.",
-        en: "Built the administrative dashboard.",
+        id: "Mengimplementasikan fitur pengelolaan data melalui dashboard administrator.",
+        en: "Implemented data management functionality through the administrative dashboard.",
+      },
+      {
+        id: "Melakukan pengujian fungsional untuk memastikan fitur aplikasi berjalan sesuai dengan kebutuhan sistem.",
+        en: "Performed functional testing to ensure that application features worked according to system requirements.",
       },
     ],
   },
 
   rptra: {
     overview: {
-      id: "RPTRA adalah platform informasi publik berbasis web yang membantu masyarakat menemukan lokasi Ruang Publik Terpadu Ramah Anak (RPTRA) di seluruh Jakarta. Platform ini menyediakan informasi lokasi, fasilitas, foto, dan peta.",
-      en: "RPTRA is a web-based public information platform that helps people discover Ruang Publik Terpadu Ramah Anak (RPTRA) locations across Jakarta. It provides information about locations, facilities, photographs, and maps.",
+      id: "RPTRA adalah platform informasi publik berbasis web yang dikembangkan untuk membantu masyarakat menemukan dan memperoleh informasi mengenai Ruang Publik Terpadu Ramah Anak (RPTRA) di wilayah Jakarta. Website ini menyajikan berbagai lokasi RPTRA yang dikelompokkan berdasarkan wilayah administratif sehingga pengunjung dapat menjelajahi lokasi dengan lebih mudah dan terarah. Setiap informasi lokasi dilengkapi dengan konten pendukung seperti informasi fasilitas, dokumentasi foto, dan peta lokasi. Platform ini dikembangkan untuk mengumpulkan informasi RPTRA dalam satu tempat yang mudah diakses serta memberikan pengalaman pencarian informasi yang lebih terorganisir bagi masyarakat.",
+      en: "RPTRA is a web-based public information platform developed to help people discover and access information about Ruang Publik Terpadu Ramah Anak (RPTRA) locations across Jakarta. The website presents various RPTRA locations grouped by administrative region, allowing visitors to explore places more easily and systematically. Each location is supported by relevant information such as available facilities, photo documentation, and location maps. The platform was developed to bring RPTRA information together in one accessible place and provide the public with a more organized information discovery experience.",
     },
 
     challenge: {
-      id: "Informasi mengenai lokasi dan fasilitas RPTRA terkadang sulit ditemukan karena tersebar di berbagai sumber. Platform ini mengumpulkan informasi tersebut dalam satu website yang mudah diakses masyarakat.",
-      en: "Finding information about RPTRA locations and their facilities can be difficult when the information is scattered across different sources. This platform brings the information together in one accessible website.",
+      id: "Informasi mengenai lokasi RPTRA dan fasilitas yang tersedia perlu disajikan secara terstruktur agar masyarakat dapat menemukannya dengan mudah. Ketika informasi tersebar di berbagai sumber, pengunjung membutuhkan lebih banyak waktu untuk mencari dan membandingkan lokasi yang ingin diketahui. Tantangan dalam pengembangan platform ini adalah mengelompokkan data berdasarkan wilayah administratif, menyajikan informasi lokasi secara jelas, serta mengintegrasikan konten visual dan informasi pendukung ke dalam satu website. Selain itu, diperlukan sisi administrasi agar konten website dapat dikelola dan diperbarui secara lebih terorganisir.",
+      en: "Information about RPTRA locations and available facilities needs to be presented in a structured way so that the public can find it easily. When information is scattered across different sources, visitors may need more time to search for and compare locations. The main challenge in developing this platform was organizing data by administrative region, presenting location information clearly, and integrating visual content with supporting information into one website. An administrative area was also needed to make website content easier to manage and maintain.",
     },
 
     features: [
       {
-        id: "Daftar lokasi RPTRA di seluruh Jakarta",
-        en: "RPTRA listings across Jakarta",
+        id: "Daftar lokasi RPTRA yang membantu masyarakat menjelajahi berbagai tempat di wilayah Jakarta.",
+        en: "RPTRA location listings that help the public explore different places across Jakarta.",
       },
       {
-        id: "Pengelompokan berdasarkan wilayah administratif",
-        en: "Administrative region categorization",
+        id: "Pengelompokan lokasi berdasarkan wilayah administratif untuk mempermudah proses pencarian.",
+        en: "Location categorization by administrative region to make browsing and searching easier.",
       },
       {
-        id: "Informasi detail setiap RPTRA",
-        en: "Detailed RPTRA information",
+        id: "Halaman detail yang menyajikan informasi lebih lengkap mengenai setiap lokasi RPTRA.",
+        en: "Detail pages that provide more comprehensive information about each RPTRA location.",
       },
       {
-        id: "Informasi fasilitas yang tersedia",
-        en: "Available facilities information",
+        id: "Informasi fasilitas untuk memberikan gambaran mengenai sarana yang tersedia di setiap lokasi.",
+        en: "Facility information that provides an overview of the amenities available at each location.",
       },
       {
-        id: "Peta lokasi dan petunjuk arah",
-        en: "Location maps and directions",
+        id: "Peta lokasi yang membantu pengunjung mengetahui posisi RPTRA.",
+        en: "Location maps that help visitors identify where each RPTRA is situated.",
       },
       {
-        id: "Galeri foto setiap RPTRA",
-        en: "Photo galleries for each RPTRA",
+        id: "Galeri foto sebagai dokumentasi visual untuk memperlihatkan kondisi dan lingkungan RPTRA.",
+        en: "Photo galleries that provide visual documentation of RPTRA locations and their surroundings.",
       },
     ],
 
     contribution: [
       {
-        id: "Merancang dan mengembangkan aplikasi web.",
-        en: "Designed and developed the web application.",
+        id: "Mengembangkan website secara menyeluruh, mencakup bagian frontend dan backend sesuai kebutuhan proyek.",
+        en: "Developed the website independently, covering both frontend and backend according to project requirements.",
       },
       {
-        id: "Mengelompokkan informasi RPTRA berdasarkan wilayah administratif.",
-        en: "Organized RPTRA information by administrative region.",
+        id: "Membangun tampilan halaman publik agar informasi lokasi RPTRA dapat ditampilkan dengan jelas dan mudah dijelajahi.",
+        en: "Built the public-facing pages to present RPTRA location information clearly and make it easy to explore.",
       },
       {
-        id: "Mengimplementasikan informasi lokasi dan fasilitas.",
-        en: "Implemented location details and facility information.",
+        id: "Mengimplementasikan pengelompokan data lokasi berdasarkan wilayah administratif.",
+        en: "Implemented location data categorization based on administrative regions.",
       },
       {
-        id: "Mengintegrasikan fitur peta dan galeri foto.",
-        en: "Integrated map and photo gallery features.",
+        id: "Mengembangkan pengelolaan informasi lokasi, fasilitas, dan konten pendukung website.",
+        en: "Developed the management of location information, facilities, and supporting website content.",
+      },
+      {
+        id: "Mengintegrasikan database dengan fitur website untuk mendukung penyimpanan dan penyajian informasi.",
+        en: "Integrated the database with website features to support information storage and presentation.",
       },
     ],
   },

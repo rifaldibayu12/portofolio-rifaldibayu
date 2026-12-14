@@ -1882,6 +1882,20 @@ footer .socials a:hover {
   text-align: center;
 }
 
+.detail-preview {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.detail-preview-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: top center;
+}
+
 .detail-preview.zarent {
   background: linear-gradient(135deg, #dce8c5, #a9c27c);
 }
@@ -1908,8 +1922,8 @@ footer .socials a:hover {
 }
 
 .detail-section {
-  padding: 85px 0;
-  border-bottom: 1px solid rgba(20, 38, 43, 0.12);
+  padding: 35px 0;
+  border-bottom: 1px solid rgba(17, 22, 24, 0.12);
 }
 
 .detail-section h2 {
@@ -2003,6 +2017,87 @@ footer .socials a:hover {
   .detail-section {
     padding: 60px 0;
   }
+}
+
+/* ===== Projects ===== */
+.proj,
+.detail {
+  max-width: 1000px;
+  margin: auto;
+  padding: 72px 0;
+}
+.proj h1,
+.detail h1 {
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+.sub {
+  color: #7fa51f;
+  font-weight: 700;
+}
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+.proj-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid #d9d7cd;
+  border-radius: 22px;
+  background: #fffffa;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.proj-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(20, 38, 43, 0.12);
+}
+.proj-card h3 {
+  font-size: 24px;
+}
+.proj-card .chips {
+  margin: 8px 0 24px;
+}
+.detail section {
+  margin-top: 40px;
+}
+.detail h2 {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #d9d7cd;
+  font-size: 24px;
+  font-weight: 900;
+}
+.detail ul {
+  margin-left: 22px;
+  line-height: 1.8;
+  color: #2b3a3f;
+}
+.detail .chips {
+  margin: 16px 0;
+}
+.detail .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.roles div {
+  padding: 18px;
+  border: 1px solid #d9d7cd;
+  border-radius: 16px;
+  background: #fffffa;
+}
+.roles p {
+  margin: 6px 0 0;
 }
 
 /* ===== Certificates ===== */
