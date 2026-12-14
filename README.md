@@ -1,6 +1,14 @@
 # Portofolio Rifaldi Bayu Ambara
 
+![Portfolio Preview](public/portfolio-preview.png)
+
 Personal portfolio website built with Next.js, showcasing my projects, skills, experience, and journey in web development.
+
+## 🌐 Live Preview
+
+[View My Portfolio](https://portofolio-rifaldibayu.vercel.app/)
+
+[View ZARENT Project](https://portofolio-rifaldibayu.vercel.app/projects/zarent)
 
 ## Getting Started
 
@@ -36,6 +44,10 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 ## Deployment
 
-This project can be deployed using [Vercel](https://vercel.com/).
+This project is deployed using [Vercel](https://vercel.com/).
 
 For more information, see the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying).
+
+---
+
+**Developed by Rifaldi Bayu Ambara**
