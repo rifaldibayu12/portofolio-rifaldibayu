@@ -1,13 +1,25 @@
+"use client";
+
 import { Download } from "lucide-react";
-import { T } from "@/components/Lang";
-import { resume as r } from "@/data/resume";
+import { T, useLang } from "@/components/Lang";
+import { resumes } from "@/data/resume";
+
+// File PDF di folder /public, satu untuk tiap bahasa
+const CV_FILE = {
+  en: "/CV-Rifaldi-Bayu-Ambara.pdf",
+  id: "/CV-Rifaldi-Bayu-Ambara-ID.pdf",
+};
 
 export default function Resume() {
+  const { lang } = useLang();
+  const isId = lang === "id";
+  const r = isId ? resumes.id : resumes.en;
+
   return (
     <div className="resume-wrap">
       <a
         className="btn dl"
-        href="/CV-Rifaldi-Bayu-Ambara.pdf"
+        href={isId ? CV_FILE.id : CV_FILE.en}
         target="_blank"
         rel="noopener noreferrer"
       >

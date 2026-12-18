@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLang, T } from "./Lang";
+
+const EMAIL = "rifaldi.bayu12@gmail.com";
 
 const menu = [
   ["/", "Beranda", "Home"],
@@ -12,7 +14,7 @@ const menu = [
   ["/certificates", "Sertifikat", "Certificates"],
   ["/github", "GitHub", "GitHub"],
   ["/resume", "Resume", "Resume"],
-];
+] as const;
 
 const languages = ["en", "id"] as const;
 
@@ -22,6 +24,24 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
+
+  // Tutup menu dengan tombol Escape
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
+  // Link langsung ke jendela tulis email di Gmail
+  const subject = lang === "id" ? "Halo Rifaldi" : "Hello Rifaldi";
+  const gmailLink =
+    "https://mail.google.com/mail/?view=cm&fs=1" +
+    `&to=${EMAIL}&su=${encodeURIComponent(subject)}`;
 
   return (
     <header className="site-header">
@@ -41,6 +61,7 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 className={path === href ? "active" : ""}
+                aria-current={path === href ? "page" : undefined}
                 onClick={closeMenu}
               >
                 <T id={id} en={en} />
@@ -53,17 +74,39 @@ export default function Navbar() {
               {languages.map((l) => (
                 <button
                   key={l}
-                  onClick={() => setLang(l)}
+                  type="button"
                   className={lang === l ? "on" : ""}
+                  aria-pressed={lang === l}
+                  onClick={() => setLang(l)}
                 >
                   {l.toUpperCase()}
                 </button>
               ))}
             </div>
 
-            <Link href="/#contact" className="btn" onClick={closeMenu}>
-              <T id="Mari bicara" en="Let's talk" /> ↗
-            </Link>
+            <a
+              href={gmailLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn"
+              onClick={closeMenu}
+            >
+              <T id="Mari bicara" en="Let's talk" />
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-10 6L2 7" />
+              </svg>
+            </a>
           </div>
         </div>
 
